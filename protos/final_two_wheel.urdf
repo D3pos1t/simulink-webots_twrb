@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<robot name="D:/WORK/webot/my_two_wheel/protos/final_two_wheel.urdf" xmlns:xacro="http://ros.org/wiki/xacro">
+  <link name="base_link">
+  </link>
+  <joint name="prec_revolute" type="revolute">
+    <parent link="base_link"/>
+    <child link="outFrame_gs"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="10000" lower="-1.57" upper="1.57" velocity="10"/>
+    <origin xyz="0.00007 0.105 0.2816" rpy="3.141585 0 0"/>
+  </joint>
+  <link name="outFrame_gs">
+  </link>
+  <joint name="routation_joint" type="continuous">
+    <parent link="outFrame_gs"/>
+    <child link="zhuanzi"/>
+    <axis xyz="0 0 -1"/>
+    <limit effort="10000" velocity="10"/>
+    <origin xyz="-0.00007 0.105 0.056" rpy="-0.001258 0 1.5708"/>
+  </joint>
+  <link name="zhuanzi">
+  </link>
+  <joint name="rear_fork_revolute" type="revolute">
+    <parent link="base_link"/>
+    <child link="rear_fork"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="10000" lower="-0.5" upper="0.5" velocity="10"/>
+    <origin xyz="-0.31541 0.0261 0.87063" rpy="3.141585 0 0"/>
+  </joint>
+  <link name="rear_fork">
+  </link>
+  <joint name="rear_steer_revolute" type="revolute">
+    <parent link="rear_fork"/>
+    <child link="rear_steer"/>
+    <axis xyz="0 0 -1"/>
+    <limit effort="10000" lower="-1" upper="1" velocity="10"/>
+    <origin xyz="-0.074562 0.026 0.13531" rpy="-0.2618 -0.000001 1.5708"/>
+  </joint>
+  <link name="rear_steer">
+  </link>
+  <joint name="rear_wheel_rotation" type="continuous">
+    <parent link="rear_steer"/>
+    <child link="rear_wheel"/>
+    <axis xyz="0.000001 -1 0"/>
+    <limit effort="10000" velocity="10"/>
+    <origin xyz="0.06618 0.04 0.463" rpy="-3.141585 0.2618 -1.5708"/>
+  </joint>
+  <link name="rear_wheel">
+  </link>
+  <joint name="front_fork_revolute" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_fork"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="10000" lower="-0.5" upper="0.5" velocity="10"/>
+    <origin xyz="0.31662 -0.0259 0.87063" rpy="0 0 0"/>
+  </joint>
+  <link name="front_fork">
+  </link>
+  <joint name="front_steet_revolute" type="revolute">
+    <parent link="front_fork"/>
+    <child link="front_steer"/>
+    <axis xyz="0 0 -1"/>
+    <limit effort="10000" lower="-1" upper="1" velocity="10"/>
+    <origin xyz="0.074561 0.025995 -0.13531" rpy="0.2618 -0.000001 -1.5708"/>
+  </joint>
+  <link name="front_steer">
+  </link>
+  <joint name="front_wheel_rotation" type="continuous">
+    <parent link="front_steer"/>
+    <child link="front_wheel"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="10000" velocity="10"/>
+    <origin xyz="0.066175 0.040001 -0.463" rpy="-3.141586 0.2618 1.5708"/>
+  </joint>
+  <link name="front_wheel">
+  </link>
+</robot>

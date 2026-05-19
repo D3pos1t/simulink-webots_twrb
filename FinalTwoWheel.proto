@@ -1,0 +1,407 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# license url: http://www.apache.org/licenses/LICENSE-2.0
+# This is a proto file for Webots for the FinalTwoWheel
+# Extracted from: E:\WORK\webots\my_two_wheel\final_two_wheel.urdf
+
+PROTO FinalTwoWheel [
+  field  SFVec3f     translation     0 0 0
+  field  SFRotation  rotation        0 0 1 0
+  field  SFString    name            "FinalTwoWheel"  # Is `Robot.name`.
+  field  SFString    controller      "void"           # Is `Robot.controller`.
+  field  MFString    controllerArgs  []               # Is `Robot.controllerArgs`.
+  field  SFString    customData      ""               # Is `Robot.customData`.
+  field  SFBool      supervisor      FALSE            # Is `Robot.supervisor`.
+  field  SFBool      synchronization TRUE             # Is `Robot.synchronization`.
+  field  SFBool      selfCollision   FALSE            # Is `Robot.selfCollision`.
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    controller IS controller
+    controllerArgs IS controllerArgs
+    customData IS customData
+    supervisor IS supervisor
+    synchronization IS synchronization
+    selfCollision IS selfCollision
+    children [
+      Pose {
+        rotation 1.000000 0.000000 0.000000 1.570800
+        children [
+          Shape {
+            appearance DEF base_link_material PBRAppearance {
+              baseColor 0.823529 0.823529 1.000000
+              roughness 1.000000
+              metalness 0
+            }
+            geometry DEF base_link Mesh {
+              url "final_two_wheel\meshes\base_link.STL"
+            }
+          }
+        ]
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0.000000 -1.000000 0.000000
+          anchor 0.316620 -0.025900 0.870630
+        }
+        device [
+          RotationalMotor {
+            name "front_fork_revolute"
+            minPosition -0.5
+            maxPosition 0.5
+            maxTorque 10000
+          }
+          PositionSensor {
+            name "front_fork_revolute_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0.316620 -0.025900 0.870630
+          children [
+            Shape {
+              appearance DEF front_fork_material PBRAppearance {
+                baseColor 0.776470 0.756860 0.737250
+                roughness 1.000000
+                metalness 0
+              }
+              geometry DEF front_fork Mesh {
+                url "final_two_wheel\meshes\front_fork.STL"
+              }
+            }
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                axis 0.258820 -0.000001 -0.965926
+                anchor 0.074561 0.025995 -0.135310
+              }
+              device [
+                RotationalMotor {
+                  name "front_steet_revolute"
+                  minPosition -1.0
+                  maxPosition 1.0
+                  maxTorque 10000
+                }
+                PositionSensor {
+                  name "front_steet_revolute_sensor"
+                }
+              ]
+              endPoint Solid {
+                translation 0.074561 0.025995 -0.135310
+                rotation 0.129428 -0.129429 -0.983106 1.587838
+                children [
+                  Shape {
+                    appearance DEF front_steer_material PBRAppearance {
+                      baseColor 0.898040 0.917650 0.929410
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF front_steer Mesh {
+                      url "final_two_wheel\meshes\front_steer.STL"
+                    }
+                  }
+                  HingeJoint {
+                    jointParameters HingeJointParameters {
+                      axis -1.000000 -0.000002 0.000007
+                      anchor 0.066175 0.040001 -0.463000
+                    }
+                    device [
+                      RotationalMotor {
+                        name "front_wheel_rotation"
+                        maxTorque 10000
+                      }
+                      PositionSensor {
+                        name "front_wheel_rotation_sensor"
+                      }
+                    ]
+                    endPoint Solid {
+                      translation 0.066175 0.040001 -0.463000
+                      rotation 0.704061 0.704063 -0.092694 2.956742
+                      children [
+                        Shape {
+                          appearance DEF front_wheel_material PBRAppearance {
+                            baseColor 0.792160 0.819610 0.933330
+                            roughness 1.000000
+                            metalness 0
+                          }
+                          geometry DEF front_wheel Mesh {
+                            url "final_two_wheel\meshes\front_wheel.STL"
+                          }
+                        }
+                      ]
+                      name "front_wheel"
+                      boundingObject USE front_wheel
+                      physics Physics {
+                        density -1
+                        mass 10.342000
+                        centerOfMass [ -0.000001 -0.066264 -0.000000 ]
+                        inertiaMatrix [
+                          2.781000e-01 5.494700e-01 2.780900e-01
+                          -1.646800e-07 1.054600e-06 -1.647600e-08
+                        ]
+                      }
+                    }
+                  }
+                ]
+                name "front_steer"
+                boundingObject USE front_steer
+                physics Physics {
+                  density -1
+                  mass 5.872600
+                  centerOfMass [ -0.014932 0.032085 -0.126320 ]
+                  inertiaMatrix [
+                    2.231500e-01 2.423200e-01 2.196200e-02
+                    8.657800e-06 -4.190100e-06 1.619600e-03
+                  ]
+                }
+              }
+            }
+          ]
+          name "front_fork"
+          boundingObject USE front_fork
+          physics Physics {
+            density -1
+            mass 4.268800
+            centerOfMass [ 0.000905 0.025995 0.076637 ]
+            inertiaMatrix [
+              1.559500e-02 1.706900e-02 5.700200e-03
+              2.653300e-08 3.860100e-03 3.461200e-07
+            ]
+          }
+        }
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0.000000 1.000000 -0.000007
+          anchor -0.315410 0.026100 0.870630
+        }
+        device [
+          RotationalMotor {
+            name "rear_fork_revolute"
+            minPosition -0.5
+            maxPosition 0.5
+            maxTorque 10000
+          }
+          PositionSensor {
+            name "rear_fork_revolute_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation -0.315410 0.026100 0.870630
+          rotation -1.000000 -0.000000 0.000000 3.141600
+          children [
+            Shape {
+              appearance DEF rear_fork_material PBRAppearance {
+                baseColor 0.776470 0.756860 0.737250
+                roughness 1.000000
+                metalness 0
+              }
+              geometry DEF rear_fork Mesh {
+                url "final_two_wheel\meshes\rear_fork.STL"
+              }
+            }
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                axis 0.258820 0.000001 -0.965926
+                anchor -0.074562 0.026000 0.135310
+              }
+              device [
+                RotationalMotor {
+                  name "rear_steer_revolute"
+                  minPosition -1.0
+                  maxPosition 1.0
+                  maxTorque 10000
+                }
+                PositionSensor {
+                  name "rear_steer_revolute_sensor"
+                }
+              ]
+              endPoint Solid {
+                translation -0.074562 0.026000 0.135310
+                rotation -0.129428 -0.129429 0.983106 1.587838
+                children [
+                  Shape {
+                    appearance DEF rear_steer_material PBRAppearance {
+                      baseColor 0.898040 0.917650 0.929410
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF rear_steer Mesh {
+                      url "final_two_wheel\meshes\rear_steer.STL"
+                    }
+                  }
+                  HingeJoint {
+                    jointParameters HingeJointParameters {
+                      axis 1.000000 -0.000006 0.000007
+                      anchor 0.066180 0.040000 0.463000
+                    }
+                    device [
+                      RotationalMotor {
+                        name "rear_wheel_rotation"
+                        maxTorque 10000
+                      }
+                      PositionSensor {
+                        name "rear_wheel_rotation_sensor"
+                      }
+                    ]
+                    endPoint Solid {
+                      translation 0.066180 0.040000 0.463000
+                      rotation 0.704061 -0.704064 -0.092689 3.326454
+                      children [
+                        Shape {
+                          appearance DEF rear_wheel_material PBRAppearance {
+                            baseColor 0.054902 0.054902 0.054902
+                            roughness 1.000000
+                            metalness 0
+                          }
+                          geometry DEF rear_wheel Mesh {
+                            url "final_two_wheel\meshes\rear_wheel.STL"
+                          }
+                        }
+                      ]
+                      name "rear_wheel"
+                      boundingObject USE rear_wheel
+                      physics Physics {
+                        density -1
+                        mass 10.322000
+                        centerOfMass [ 0.000004 0.066180 0.000000 ]
+                        inertiaMatrix [
+                          2.780700e-01 5.494100e-01 2.780600e-01
+                          -1.484600e-07 2.266200e-06 -2.313200e-08
+                        ]
+                      }
+                    }
+                  }
+                ]
+                name "rear_steer"
+                boundingObject USE rear_steer
+                physics Physics {
+                  density -1
+                  mass 5.032900
+                  centerOfMass [ 0.000001 0.037790 0.082108 ]
+                  inertiaMatrix [
+                    2.222600e-01 2.417800e-01 2.144200e-02
+                    -6.153600e-08 2.249500e-06 -1.618100e-03
+                  ]
+                }
+              }
+            }
+          ]
+          name "rear_fork"
+          boundingObject USE rear_fork
+          physics Physics {
+            density -1
+            mass 4.269100
+            centerOfMass [ -0.000903 0.026006 -0.076640 ]
+            inertiaMatrix [
+              1.559600e-02 1.707000e-02 5.700600e-03
+              1.252600e-07 3.860500e-03 4.449400e-07
+            ]
+          }
+        }
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0.000000 1.000000 -0.000007
+          anchor 0.000070 0.105000 0.281600
+        }
+        device [
+          RotationalMotor {
+            name "prec_revolute"
+            minPosition -1.57
+            maxPosition 1.57
+            maxTorque 10000
+          }
+          PositionSensor {
+            name "prec_revolute_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0.000070 0.105000 0.281600
+          rotation -1.000000 -0.000000 0.000000 3.141600
+          children [
+            Shape {
+              appearance DEF outFrame_gs_material PBRAppearance {
+                baseColor 0.529410 0.549020 0.549020
+                roughness 1.000000
+                metalness 0
+              }
+              geometry DEF outFrame_gs Mesh {
+                url "final_two_wheel\meshes\outFrame_gs.STL"
+              }
+            }
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                axis 0.001258 0.000000 -0.999999
+                anchor -0.000070 0.105000 0.056000
+              }
+              device [
+                RotationalMotor {
+                  name "routation_joint"
+                  maxTorque 10000
+                }
+                PositionSensor {
+                  name "routation_joint_sensor"
+                }
+              ]
+              endPoint Solid {
+                translation -0.000070 0.105000 0.056000
+                rotation -0.000629 -0.000629 1.000000 1.570800
+                children [
+                  Shape {
+                    appearance DEF zhuanzi_material PBRAppearance {
+                      baseColor 0.529410 0.549020 0.549020
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF zhuanzi Mesh {
+                      url "final_two_wheel\meshes\zhuanzi.STL"
+                    }
+                  }
+                ]
+                name "zhuanzi"
+                boundingObject USE zhuanzi
+                physics Physics {
+                  density -1
+                  mass 5.861200
+                  centerOfMass [ -0.000000 -0.000000 -0.056022 ]
+                  inertiaMatrix [
+                    8.253000e-03 8.253100e-03 1.384100e-02
+                    -2.263700e-09 2.245000e-09 1.284000e-08
+                  ]
+                }
+              }
+            }
+          ]
+          name "outFrame_gs"
+          boundingObject USE outFrame_gs
+          physics Physics {
+            density -1
+            mass 1.250200
+            centerOfMass [ -0.000315 0.106800 -0.000148 ]
+            inertiaMatrix [
+              5.760700e-03 1.373900e-03 4.888900e-03
+              -6.918000e-07 1.156200e-06 -1.426700e-05
+            ]
+          }
+        }
+      }
+    ]
+    name IS name
+    boundingObject Pose {
+      rotation 1.000000 0.000000 0.000000 1.570800
+      children [
+        USE base_link
+      ]
+    }
+    physics Physics {
+      density -1
+      mass 12.682662
+      centerOfMass [ -0.009734 -0.021160 0.472240 ]
+      inertiaMatrix [
+        3.408722e-02 7.724923e-02 6.914463e-02
+        2.473490e-06 8.606411e-08 -1.977891e-06
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+slprj/
+nmpc_params.mat
+*.casadi
+*.asv
+*.slxc
+*.7z
+*.mat
